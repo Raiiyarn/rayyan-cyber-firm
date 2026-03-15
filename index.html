@@ -3,1379 +3,465 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rayyan Cyber Firm | Security & Tech Store</title>
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Rayyan Cyber Firm | Cybersecurity Experts — Sokoto, Nigeria</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --blue: #2563FF;
-  --blue-light: #4F84FF;
-  --cyan: #06D6E8;
-  --orange: #FF6B2B;
-  --pink: #FF3CAC;
-  --yellow: #FFD60A;
-  --dark: #0D0F1A;
-  --dark2: #13162A;
-  --card-bg: #181B2E;
-  --card-border: rgba(255,255,255,0.07);
-  --text: #F0F2FF;
-  --text-muted: #8B90B8;
-  --white: #ffffff;
-  --gradient-hero: linear-gradient(135deg, #2563FF 0%, #06D6E8 50%, #FF6B2B 100%);
-  --gradient-card: linear-gradient(135deg, rgba(37,99,255,0.15), rgba(6,214,232,0.08));
-  --shadow-blue: 0 20px 60px rgba(37,99,255,0.25);
-  --shadow-orange: 0 20px 60px rgba(255,107,43,0.25);
-  --radius: 20px;
-  --radius-sm: 12px;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--dark);
-  color: var(--text);
-  font-family: 'DM Sans', sans-serif;
-  overflow-x: hidden;
-}
-
-/* ── NOISE TEXTURE OVERLAY ── */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed;
-  top: 0; width: 100%;
-  z-index: 1000;
-  padding: 18px 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(13,15,26,0.8);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.logo-icon {
-  width: 38px; height: 38px;
-  background: var(--gradient-hero);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-}
-
-.logo-text {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--white);
-  letter-spacing: -0.5px;
-}
-.logo-text span { 
-  background: var(--gradient-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.nav-links {
-  display: flex;
-  gap: 40px;
-  list-style: none;
-}
-.nav-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color 0.3s;
-}
-.nav-links a:hover { color: var(--white); }
-
-.nav-actions { display: flex; gap: 12px; align-items: center; }
-
-.btn-ghost {
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.15);
-  color: var(--text);
-  padding: 10px 22px;
-  border-radius: 50px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: 'DM Sans', sans-serif;
-  text-decoration: none;
-}
-.btn-ghost:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
-
-.btn-primary {
-  background: var(--blue);
-  border: none;
-  color: var(--white);
-  padding: 10px 24px;
-  border-radius: 50px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: 'DM Sans', sans-serif;
-  text-decoration: none;
-  box-shadow: 0 4px 20px rgba(37,99,255,0.4);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,99,255,0.5); }
-
-/* ── HERO ── */
-.hero {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 140px 40px 80px;
-  z-index: 1;
-  overflow: hidden;
-}
-
-/* Glowing orbs */
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.35;
-  pointer-events: none;
-  animation: float 8s ease-in-out infinite;
-}
-.orb-1 { width: 500px; height: 500px; background: var(--blue); top: -100px; left: -100px; animation-delay: 0s; }
-.orb-2 { width: 400px; height: 400px; background: var(--cyan); top: 200px; right: -80px; animation-delay: -3s; }
-.orb-3 { width: 300px; height: 300px; background: var(--orange); bottom: -50px; left: 30%; animation-delay: -5s; }
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-30px) scale(1.05); }
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(37,99,255,0.15);
-  border: 1px solid rgba(37,99,255,0.3);
-  border-radius: 50px;
-  padding: 8px 18px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--cyan);
-  margin-bottom: 32px;
-  animation: fadeSlideDown 0.8s ease both;
-}
-.hero-badge::before { content: '●'; color: var(--cyan); font-size: 0.5rem; animation: pulse 2s infinite; }
-@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-
-.hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  font-weight: 800;
-  line-height: 1.0;
-  letter-spacing: -2px;
-  color: var(--white);
-  margin-bottom: 24px;
-  animation: fadeSlideDown 0.8s ease 0.15s both;
-}
-
-.hero-title .grad {
-  background: var(--gradient-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hero-sub {
-  font-size: 1.15rem;
-  color: var(--text-muted);
-  max-width: 580px;
-  line-height: 1.75;
-  margin: 0 auto 44px;
-  font-weight: 400;
-  animation: fadeSlideDown 0.8s ease 0.3s both;
-}
-
-.hero-ctas {
-  display: flex;
-  gap: 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: 80px;
-  animation: fadeSlideDown 0.8s ease 0.45s both;
-}
-
-.btn-big {
-  padding: 16px 36px;
-  border-radius: 50px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: 'DM Sans', sans-serif;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-big-primary {
-  background: var(--gradient-hero);
-  color: var(--white);
-  border: none;
-  box-shadow: var(--shadow-blue);
-}
-.btn-big-primary:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(37,99,255,0.4); }
-
-.btn-big-outline {
-  background: rgba(255,255,255,0.05);
-  color: var(--white);
-  border: 1px solid rgba(255,255,255,0.15);
-  backdrop-filter: blur(10px);
-}
-.btn-big-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); transform: translateY(-3px); }
-
-/* Dual cards floating in hero */
-.hero-cards {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  flex-wrap: wrap;
-  animation: fadeSlideDown 0.8s ease 0.6s both;
-}
-
-.hero-mini-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 20px 28px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  backdrop-filter: blur(20px);
-  min-width: 220px;
-}
-
-.mini-card-icon {
-  width: 48px; height: 48px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  flex-shrink: 0;
-}
-.icon-blue { background: rgba(37,99,255,0.2); }
-.icon-orange { background: rgba(255,107,43,0.2); }
-.icon-cyan { background: rgba(6,214,232,0.2); }
-.icon-pink { background: rgba(255,60,172,0.2); }
-
-.mini-card-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px; }
-.mini-card-val { font-size: 1.1rem; font-weight: 700; color: var(--white); }
-
-@keyframes fadeSlideDown {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── SECTION SHARED ── */
-section {
-  position: relative;
-  z-index: 1;
-  padding: 100px 64px;
-}
-
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue-light);
-  margin-bottom: 16px;
-}
-.section-eyebrow::before {
-  content: '';
-  width: 24px; height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-}
-
-.section-heading {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -1px;
-  color: var(--white);
-  margin-bottom: 16px;
-}
-
-.section-heading .grad {
-  background: var(--gradient-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.section-body {
-  color: var(--text-muted);
-  font-size: 1rem;
-  line-height: 1.75;
-  max-width: 520px;
-  margin-bottom: 56px;
-}
-
-/* ── SERVICES ── */
-#services { background: var(--dark2); }
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.svc-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 36px 32px;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  overflow: hidden;
-}
-
-.svc-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  background: var(--gradient-card);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.svc-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(37,99,255,0.4);
-  box-shadow: var(--shadow-blue);
-}
-.svc-card:hover::after { opacity: 1; }
-
-.svc-icon-wrap {
-  width: 58px; height: 58px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.7rem;
-  margin-bottom: 22px;
-  position: relative;
-  z-index: 1;
-}
-
-.svc-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 10px;
-  position: relative;
-  z-index: 1;
-}
-
-.svc-desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.7;
-  position: relative;
-  z-index: 1;
-}
-
-.svc-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--blue-light);
-  margin-top: 20px;
-  text-decoration: none;
-  position: relative;
-  z-index: 1;
-  transition: gap 0.3s;
-}
-.svc-card:hover .svc-arrow { gap: 10px; }
-
-/* ── PRODUCTS ── */
-#products { background: var(--dark); }
-
-.products-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-.filter-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.pill {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 50px;
-  padding: 8px 20px;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: all 0.3s;
-}
-.pill.active, .pill:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: var(--white);
-}
-
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 18px;
-}
-
-.prod-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 28px 20px 22px;
-  text-align: center;
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-}
-
-.prod-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--gradient-hero);
-  border-radius: var(--radius) var(--radius) 0 0;
-  transform: scaleX(0);
-  transition: transform 0.3s;
-}
-.prod-card:hover::before { transform: scaleX(1); }
-
-.prod-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(37,99,255,0.3);
-  box-shadow: var(--shadow-blue);
-}
-
-.prod-emoji {
-  font-size: 3.2rem;
-  display: block;
-  margin-bottom: 16px;
-  transition: transform 0.3s;
-}
-.prod-card:hover .prod-emoji { transform: scale(1.15) rotate(-5deg); }
-
-.prod-name {
-  font-family: 'Syne', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 4px;
-}
-
-.prod-brand {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-bottom: 14px;
-  font-weight: 500;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.prod-tag {
-  display: inline-block;
-  background: rgba(6,214,232,0.12);
-  border: 1px solid rgba(6,214,232,0.25);
-  border-radius: 50px;
-  padding: 4px 14px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--cyan);
-  letter-spacing: 1px;
-}
-
-/* ── ABOUT / SPLIT ── */
-#about {
-  background: var(--dark2);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
-}
-
-.about-visual-stack {
-  position: relative;
-}
-
-.big-stat-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 40px;
-  margin-bottom: 16px;
-}
-
-.big-stat-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  margin-top: 32px;
-}
-
-.big-stat-num {
-  font-family: 'Syne', sans-serif;
-  font-size: 3rem;
-  font-weight: 800;
-  background: var(--gradient-hero);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  margin-bottom: 6px;
-}
-.big-stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
-
-.trust-card {
-  background: rgba(37,99,255,0.08);
-  border: 1px solid rgba(37,99,255,0.2);
-  border-radius: var(--radius-sm);
-  padding: 20px 24px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.trust-icon { font-size: 1.8rem; }
-.trust-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
-.trust-text strong { color: var(--white); display: block; margin-bottom: 2px; }
-
-.about-features {
-  list-style: none;
-  margin-top: 28px;
-}
-
-.about-features li {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  line-height: 1.5;
-}
-
-.feature-dot {
-  width: 28px; height: 28px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* ── BLOG ── */
-#blog { background: var(--dark); }
-
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-  gap: 20px;
-}
-
-.blog-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
-  text-decoration: none;
-  display: block;
-}
-.blog-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-blue);
-  border-color: rgba(37,99,255,0.3);
-}
-
-.blog-top {
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 4rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.blog-body { padding: 24px 26px; }
-
-.blog-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.blog-cat-pill {
-  background: rgba(37,99,255,0.15);
-  border: 1px solid rgba(37,99,255,0.25);
-  border-radius: 50px;
-  padding: 3px 12px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--blue-light);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.blog-date {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.blog-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--white);
-  line-height: 1.4;
-  margin-bottom: 10px;
-}
-
-.blog-excerpt {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 18px;
-}
-
-.blog-link {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--blue-light);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: gap 0.3s;
-}
-.blog-card:hover .blog-link { gap: 10px; }
-
-/* ── CONTACT ── */
-#contact { background: var(--dark2); }
-
-.contact-wrap {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 80px;
-  align-items: start;
-}
-
-.contact-info { padding-top: 8px; }
-
-.contact-cards { margin-top: 36px; display: flex; flex-direction: column; gap: 14px; }
-
-.c-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-sm);
-  padding: 18px 22px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  transition: border-color 0.3s;
-}
-.c-card:hover { border-color: rgba(37,99,255,0.3); }
-.c-icon { font-size: 1.5rem; }
-.c-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
-.c-val { font-size: 0.95rem; font-weight: 600; color: var(--white); }
-
-.contact-form-wrap {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius);
-  padding: 44px 40px;
-}
-
-.contact-form-wrap h3 {
-  font-family: 'Syne', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 6px;
-}
-
-.contact-form-wrap p {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  margin-bottom: 30px;
-}
-
-.form { display: flex; flex-direction: column; gap: 16px; }
-
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-
-.field label {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-}
-
-.field input,
-.field textarea,
-.field select {
-  width: 100%;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  padding: 13px 16px;
-  font-family: 'DM Sans', sans-serif;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
-}
-.field input::placeholder, .field textarea::placeholder { color: rgba(139,144,184,0.5); }
-.field select option { background: var(--dark2); }
-.field input:focus,
-.field textarea:focus,
-.field select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(37,99,255,0.15);
-}
-.field textarea { height: 110px; resize: none; }
-
-.btn-submit {
-  width: 100%;
-  background: var(--gradient-hero);
-  border: none;
-  color: var(--white);
-  padding: 15px;
-  border-radius: var(--radius-sm);
-  font-family: 'Syne', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: var(--shadow-blue);
-  letter-spacing: 0.5px;
-  margin-top: 4px;
-}
-.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(37,99,255,0.4); opacity: 0.95; }
-.btn-submit:active { transform: translateY(0); }
-
-/* ── FOOTER ── */
-footer {
-  background: var(--dark);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 70px 64px 32px;
-  position: relative;
-  z-index: 1;
-}
-
-.footer-top {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 60px;
-  margin-bottom: 60px;
-}
-
-.footer-brand-desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  line-height: 1.75;
-  margin-top: 16px;
-  max-width: 280px;
-}
-
-.footer-col h5 {
-  font-family: 'Syne', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 18px;
-  letter-spacing: 0.5px;
-}
-
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 10px; }
-.footer-links a {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.3s;
-}
-.footer-links a:hover { color: var(--white); }
-
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding-top: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footer-copy {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
-.footer-socials { display: flex; gap: 10px; }
-
-.s-btn {
-  width: 38px; height: 38px;
-  border-radius: 10px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: all 0.3s;
-}
-.s-btn:hover { background: var(--blue); border-color: var(--blue); color: var(--white); transform: translateY(-2px); }
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }
-
-/* Mobile */
-@media (max-width: 900px) {
-  nav { padding: 16px 24px; }
-  .nav-links { display: none; }
-  section { padding: 70px 24px; }
-  .hero { padding: 120px 24px 60px; }
-  .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
-  footer { padding: 50px 24px 24px; }
-  .form-row { grid-template-columns: 1fr; }
-  .contact-form-wrap { padding: 28px 22px; }
-  .big-stat-row { grid-template-columns: 1fr 1fr; }
-}
+:root{--navy:#060C1F;--navy2:#0A1230;--navy3:#0F1A3E;--blue:#1A56FF;--blue-light:#4F7CFF;--cyan:#00D4FF;--teal:#00B8A9;--gold:#FFB800;--white:#FFFFFF;--text:#E8ECFF;--muted:#7B87B8;--card:rgba(255,255,255,0.04);--card-border:rgba(255,255,255,0.08);--grad:linear-gradient(135deg,#1A56FF,#00D4FF);--grad2:linear-gradient(135deg,#1A56FF 0%,#00D4FF 60%,#00B8A9 100%);--glow:0 0 40px rgba(26,86,255,0.3);--radius:20px;--radius-sm:12px;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 50% at 20% 20%,rgba(26,86,255,0.08) 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,212,255,0.06) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.top-banner{background:var(--grad);padding:10px 24px;text-align:center;font-size:0.82rem;font-weight:600;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;z-index:200;}
+.top-banner a{color:#fff;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);padding:4px 14px;border-radius:50px;text-decoration:none;font-weight:700;transition:all 0.3s;}
+.top-banner a:hover{background:rgba(255,255,255,0.35);}
+nav{position:sticky;top:0;z-index:500;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,12,31,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--card-border);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-icon{width:42px;height:42px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 4px 16px rgba(26,86,255,0.4);}
+.nav-logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;}
+.nav-logo-text span{color:var(--cyan);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:600;transition:color 0.3s;}
+.nav-links a:hover{color:#fff;}
+.nav-ctas{display:flex;gap:10px;align-items:center;}
+.btn-wa-nav{background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.3);color:#25D366;padding:9px 20px;border-radius:50px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.3s;text-decoration:none;display:flex;align-items:center;gap:6px;font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-wa-nav:hover{background:rgba(37,211,102,0.25);transform:translateY(-2px);}
+.btn-consult{background:var(--grad);border:none;color:#fff;padding:10px 22px;border-radius:50px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:all 0.3s;text-decoration:none;box-shadow:0 4px 16px rgba(26,86,255,0.4);font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-consult:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,86,255,0.5);}
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 60px;position:relative;z-index:1;overflow:hidden;}
+.hero-rings{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:700px;height:700px;pointer-events:none;}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(26,86,255,0.15);top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 20s linear infinite;}
+.ring-1{width:300px;height:300px;animation-duration:15s;border-color:rgba(26,86,255,0.25);}
+.ring-2{width:450px;height:450px;animation-duration:25s;animation-direction:reverse;}
+.ring-3{width:600px;height:600px;animation-duration:35s;}
+.ring-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);top:0;left:50%;transform:translateX(-50%);}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+.hero-shield{position:absolute;right:120px;top:50%;transform:translateY(-50%);font-size:12rem;opacity:0.06;pointer-events:none;animation:hpulse 4s ease-in-out infinite;}
+@keyframes hpulse{0%,100%{opacity:0.06;}50%{opacity:0.1;}}
+.hero-content{max-width:680px;position:relative;z-index:1;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(26,86,255,0.12);border:1px solid rgba(26,86,255,0.3);border-radius:50px;padding:8px 18px;font-size:0.78rem;font-weight:700;color:var(--blue-light);margin-bottom:28px;letter-spacing:1px;text-transform:uppercase;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;color:#fff;margin-bottom:20px;}
+.hero h1 .grad{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1.05rem;color:var(--muted);line-height:1.8;margin-bottom:40px;max-width:540px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
+.btn-hero-main{background:var(--grad);border:none;color:#fff;padding:16px 36px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(26,86,255,0.45);}
+.btn-hero-main:hover{transform:translateY(-3px);}
+.btn-hero-wa{background:rgba(37,211,102,0.12);border:2px solid rgba(37,211,102,0.3);color:#25D366;padding:16px 36px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+.btn-hero-wa:hover{background:rgba(37,211,102,0.2);transform:translateY(-3px);}
+.hero-trust{display:flex;gap:28px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;}
+.trust-icon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.trust-num{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;}
+.trust-label{font-size:0.72rem;color:var(--muted);}
+.plugs-banner{position:relative;z-index:1;margin:0 60px;background:linear-gradient(135deg,#FF4F00,#FF7A3D);border-radius:var(--radius);padding:28px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;box-shadow:0 16px 48px rgba(255,79,0,0.3);overflow:hidden;}
+.plugs-banner::before{content:'📱';position:absolute;right:180px;top:50%;transform:translateY(-50%);font-size:6rem;opacity:0.15;pointer-events:none;}
+.plugs-banner-left{display:flex;align-items:center;gap:16px;}
+.plugs-banner-icon{width:52px;height:52px;background:rgba(255,255,255,0.2);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+.plugs-banner-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:4px;}
+.plugs-banner-sub{font-size:0.85rem;color:rgba(255,255,255,0.75);}
+.btn-plugs{background:#fff;color:#FF4F00;border:none;padding:13px 28px;border-radius:50px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:0.9rem;cursor:pointer;transition:all 0.3s;text-decoration:none;white-space:nowrap;}
+.btn-plugs:hover{transform:translateY(-2px);}
+section{position:relative;z-index:1;padding:100px 60px;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-light);margin-bottom:14px;}
+.eyebrow::before{content:'';width:20px;height:2px;background:currentColor;border-radius:2px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-1px;color:#fff;margin-bottom:14px;}
+.sec-title .grad{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-sub{color:var(--muted);font-size:1rem;line-height:1.75;max-width:520px;margin-bottom:56px;}
+#services{background:var(--navy2);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.svc-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:36px 30px;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);position:relative;overflow:hidden;}
+.svc-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,86,255,0.08),rgba(0,212,255,0.04));opacity:0;transition:opacity 0.4s;border-radius:var(--radius);}
+.svc-card:hover{transform:translateY(-8px);border-color:rgba(26,86,255,0.4);box-shadow:var(--glow);}
+.svc-card:hover::after{opacity:1;}
+.svc-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:22px;position:relative;z-index:1;background:rgba(26,86,255,0.15);}
+.svc-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:10px;position:relative;z-index:1;}
+.svc-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;position:relative;z-index:1;margin-bottom:20px;}
+.svc-link{font-size:0.82rem;font-weight:700;color:var(--blue-light);display:flex;align-items:center;gap:6px;position:relative;z-index:1;cursor:pointer;}
+.svc-card:hover .svc-link{gap:10px;}
+/* Skeleton for services */
+.svc-skeleton{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:36px 30px;}
+.sk-block{background:rgba(255,255,255,0.06);border-radius:8px;animation:shimmer2 1.5s infinite;}
+@keyframes shimmer2{0%,100%{opacity:0.4;}50%{opacity:0.8;}}
+#why{background:var(--navy);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.why-cards{display:flex;flex-direction:column;gap:14px;}
+.why-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:22px 24px;display:flex;align-items:flex-start;gap:16px;transition:all 0.3s;}
+.why-card:hover{border-color:rgba(26,86,255,0.3);transform:translateX(6px);}
+.why-icon{font-size:1.5rem;flex-shrink:0;margin-top:2px;}
+.why-title{font-weight:700;color:#fff;margin-bottom:4px;font-size:0.95rem;}
+.why-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+.why-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.why-stat{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px 24px;text-align:center;transition:all 0.3s;}
+.why-stat:hover{border-color:rgba(26,86,255,0.3);transform:translateY(-4px);}
+.why-stat-num{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px;}
+.why-stat-label{font-size:0.8rem;color:var(--muted);}
+#testimonials{background:var(--navy2);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.testi-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:32px 28px;transition:all 0.3s;position:relative;}
+.testi-card:hover{transform:translateY(-6px);border-color:rgba(26,86,255,0.3);box-shadow:var(--glow);}
+.testi-card::before{content:'"';position:absolute;top:16px;right:24px;font-size:5rem;color:rgba(26,86,255,0.15);font-family:'Syne',sans-serif;line-height:1;pointer-events:none;}
+.testi-stars{color:var(--gold);font-size:0.9rem;margin-bottom:16px;letter-spacing:2px;}
+.testi-text{font-size:0.92rem;color:var(--muted);line-height:1.75;margin-bottom:24px;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-avatar{width:44px;height:44px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;color:#fff;flex-shrink:0;font-family:'Syne',sans-serif;}
+.testi-name{font-weight:700;color:#fff;font-size:0.92rem;}
+.testi-role{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+#process{background:var(--navy3);}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative;}
+.process-steps::before{content:'';position:absolute;top:36px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));opacity:0.3;z-index:0;}
+.process-step{text-align:center;padding:20px;position:relative;z-index:1;}
+.step-num{width:72px;height:72px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin:0 auto 20px;box-shadow:0 8px 24px rgba(26,86,255,0.4);}
+.step-title{font-family:'Syne',sans-serif;font-weight:800;color:#fff;margin-bottom:8px;font-size:1rem;}
+.step-desc{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+#blog{background:var(--navy);}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.blog-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:32px 28px;transition:all 0.3s;cursor:pointer;}
+.blog-card:hover{transform:translateY(-6px);border-color:rgba(26,86,255,0.3);box-shadow:var(--glow);}
+.blog-icon{font-size:2rem;margin-bottom:14px;}
+.blog-cat{font-size:0.72rem;font-weight:700;color:var(--blue-light);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.blog-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.4;}
+.blog-date{font-size:0.75rem;color:var(--muted);}
+#contact{background:var(--navy2);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.contact-info-cards{display:flex;flex-direction:column;gap:14px;margin-top:32px;}
+.c-card{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:18px 22px;display:flex;align-items:center;gap:16px;transition:border-color 0.3s;}
+.c-card:hover{border-color:rgba(26,86,255,0.3);}
+.c-icon{font-size:1.5rem;}
+.c-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.c-val{font-size:0.95rem;font-weight:600;color:#fff;}
+.contact-form-box{background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:44px 40px;}
+.contact-form-box h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin-bottom:6px;}
+.contact-form-box p{font-size:0.88rem;color:var(--muted);margin-bottom:28px;}
+.form{display:flex;flex-direction:column;gap:14px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.field label{display:block;font-size:0.72rem;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;}
+.field input,.field select,.field textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--card-border);border-radius:var(--radius-sm);color:var(--text);padding:12px 16px;font-family:'Plus Jakarta Sans',sans-serif;font-size:0.92rem;outline:none;transition:border-color 0.3s;}
+.field input::placeholder,.field textarea::placeholder{color:rgba(123,135,184,0.5);}
+.field select option{background:var(--navy2);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,255,0.12);}
+.field textarea{height:110px;resize:none;}
+.btn-submit-main{width:100%;background:var(--grad);border:none;color:#fff;padding:15px;border-radius:var(--radius-sm);font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 24px rgba(26,86,255,0.35);margin-top:4px;}
+.btn-submit-main:hover{transform:translateY(-2px);}
+.btn-wa-big{width:100%;background:rgba(37,211,102,0.12);border:2px solid rgba(37,211,102,0.3);color:#25D366;padding:14px;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;transition:all 0.3s;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;}
+footer{background:var(--navy2);border-top:1px solid var(--card-border);padding:64px 60px 28px;position:relative;z-index:1;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:48px;}
+.footer-brand-desc{font-size:0.88rem;color:var(--muted);line-height:1.75;margin:14px 0 20px;max-width:260px;}
+.footer-plugs-link{display:inline-flex;align-items:center;gap:8px;background:rgba(255,79,0,0.12);border:1px solid rgba(255,79,0,0.25);border-radius:50px;padding:8px 18px;font-size:0.8rem;font-weight:700;color:#FF7A3D;text-decoration:none;transition:all 0.3s;}
+.footer-col h5{font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;}
+.footer-links{list-style:none;}
+.footer-links li{margin-bottom:10px;}
+.footer-links a{font-size:0.88rem;color:var(--muted);text-decoration:none;transition:color 0.3s;}
+.footer-links a:hover{color:#fff;}
+.footer-bottom{border-top:1px solid var(--card-border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.footer-copy{font-size:0.8rem;color:var(--muted);}
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:900;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;border:none;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;box-shadow:0 8px 28px rgba(37,211,102,0.45);transition:all 0.3s;text-decoration:none;animation:floatWa 3s ease-in-out infinite;}
+@keyframes floatWa{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy2);border:1px solid var(--card-border);color:#fff;padding:12px 24px;border-radius:50px;font-weight:700;font-size:0.88rem;z-index:9999;transition:transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275);box-shadow:0 8px 32px rgba(0,0,0,0.3);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+@media(max-width:900px){nav{padding:14px 20px;}.nav-links{display:none;}section{padding:70px 20px;}.hero{padding:80px 20px 60px;}.why-grid,.contact-wrap{grid-template-columns:1fr;gap:40px;}.footer-grid{grid-template-columns:1fr 1fr;gap:36px;}footer{padding:48px 20px 24px;}.form-row{grid-template-columns:1fr;}.plugs-banner{margin:0 20px;}.contact-form-box{padding:28px 20px;}.process-steps::before{display:none;}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
+<div class="top-banner">📱 Also looking for phones? Visit our store → <a href="https://rayyan-phone-plugs.vercel.app" target="_blank">Rayyan Phone Plugs</a></div>
+
 <nav>
-  <a href="#" class="nav-logo">
-    <div class="logo-icon">🛡️</div>
-    <div class="logo-text">Rayyan<span>Cyber</span></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#blog">Blog</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-actions">
-    <a href="#products" class="btn-ghost">Shop Devices</a>
-    <a href="#contact" class="btn-primary">Get a Consultation</a>
-  </div>
+  <a href="#" class="nav-logo"><div class="nav-logo-icon">🛡️</div><div class="nav-logo-text">Rayyan<span>Cyber</span></div></a>
+  <ul class="nav-links"><li><a href="#services">Services</a></li><li><a href="#why">Why Us</a></li><li><a href="#process">Process</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="nav-ctas"><a href="https://wa.me/2347026887770" target="_blank" class="btn-wa-nav">💬 WhatsApp</a><a href="#contact" class="btn-consult">Get Consultation</a></div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="hero-badge">🟢 Trusted by 200+ clients — Secure & Certified</div>
-
-  <h1 class="hero-title">
-    Your Shield.<br>
-    Your <span class="grad">Tech Store.</span>
-  </h1>
-
-  <p class="hero-sub">
-    Rayyan Cyber Firm keeps your business safe from digital threats — and keeps you connected with the latest smartphones, smartwatches & accessories.
-  </p>
-
-  <div class="hero-ctas">
-    <a href="#services" class="btn-big btn-big-primary">🛡️ Explore Security Services</a>
-    <a href="#products" class="btn-big btn-big-outline">📱 Browse Our Devices</a>
-  </div>
-
-  <div class="hero-cards">
-    <div class="hero-mini-card">
-      <div class="mini-card-icon icon-blue">🛡️</div>
-      <div>
-        <div class="mini-card-label">Security Audits</div>
-        <div class="mini-card-val">Expert Team</div>
-      </div>
-    </div>
-    <div class="hero-mini-card">
-      <div class="mini-card-icon icon-orange">📱</div>
-      <div>
-        <div class="mini-card-label">Devices in Stock</div>
-        <div class="mini-card-val">8+ Brands</div>
-      </div>
-    </div>
-    <div class="hero-mini-card">
-      <div class="mini-card-icon icon-cyan">⭐</div>
-      <div>
-        <div class="mini-card-label">Client Rating</div>
-        <div class="mini-card-val">4.9 / 5.0</div>
-      </div>
+  <div class="hero-rings"><div class="ring ring-1"><div class="ring-dot"></div></div><div class="ring ring-2"><div class="ring-dot"></div></div><div class="ring ring-3"><div class="ring-dot"></div></div></div>
+  <div class="hero-shield">🛡️</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><div class="live-dot"></div> Sokoto's Cybersecurity Experts</div>
+    <h1>Protect Your<br>Business from<br><span class="grad">Cyber Threats</span></h1>
+    <p class="hero-sub">Rayyan Cyber Firm provides professional security audits, cybersecurity training, and expert consulting to keep your business safe from modern digital threats.</p>
+    <div class="hero-ctas"><a href="#contact" class="btn-hero-main">🛡️ Get a Free Consultation</a><a href="https://wa.me/2347026887770?text=Hi%20Rayyan%20Cyber%20Firm!" target="_blank" class="btn-hero-wa">💬 Chat on WhatsApp</a></div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-icon">🏢</div><div><div class="trust-num">200+</div><div class="trust-label">Clients Protected</div></div></div>
+      <div class="trust-item"><div class="trust-icon">⭐</div><div><div class="trust-num">4.9/5</div><div class="trust-label">Client Rating</div></div></div>
+      <div class="trust-item"><div class="trust-icon">🔒</div><div><div class="trust-num">5 Yrs</div><div class="trust-label">Experience</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
+<!-- PHONE PLUGS BANNER -->
+<div class="plugs-banner">
+  <div class="plugs-banner-left"><div class="plugs-banner-icon">📱</div><div><div class="plugs-banner-title">Also Need a New Phone?</div><div class="plugs-banner-sub">Visit Rayyan Phone Plugs — iPhone, Samsung, Infinix, Tecno & Redmi at the best prices in Sokoto!</div></div></div>
+  <a href="https://rayyan-phone-plugs.vercel.app" target="_blank" class="btn-plugs">Shop Phones →</a>
+</div>
+
+<!-- SERVICES — loaded from Firebase -->
 <section id="services">
-  <div class="section-eyebrow">Cybersecurity Services</div>
-  <h2 class="section-heading">We Keep You <span class="grad">Protected</span></h2>
-  <p class="section-body">From thorough security audits to hands-on team training, we help individuals and businesses build strong defenses against modern cyber threats.</p>
-
-  <div class="services-grid">
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-blue">🔍</div>
-      <div class="svc-title">Security Audits</div>
-      <p class="svc-desc">We thoroughly assess your systems, apps, and networks to find vulnerabilities before bad actors do — with a detailed report and fix roadmap.</p>
-      <a href="#contact" class="svc-arrow">Request an Audit →</a>
-    </div>
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-cyan">🎓</div>
-      <div class="svc-title">Cybersecurity Training</div>
-      <p class="svc-desc">We train your team to spot phishing, avoid scams, and practice safe digital habits — because your people are your first line of defense.</p>
-      <a href="#contact" class="svc-arrow">Book Training →</a>
-    </div>
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-orange">🧭</div>
-      <div class="svc-title">Consulting & Strategy</div>
-      <p class="svc-desc">Get expert cybersecurity guidance tailored to your business. We build security frameworks, policies, and response plans that actually work.</p>
-      <a href="#contact" class="svc-arrow">Talk to Us →</a>
-    </div>
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-pink">⚡</div>
-      <div class="svc-title">Incident Response</div>
-      <p class="svc-desc">When something goes wrong, we respond fast. Our team isolates the threat, limits damage, and gets you back up and running safely.</p>
-      <a href="#contact" class="svc-arrow">Get Support →</a>
-    </div>
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-blue">📋</div>
-      <div class="svc-title">Risk Assessment</div>
-      <p class="svc-desc">We identify and rank the risks that matter most to your business so you can focus your budget and effort where it counts.</p>
-      <a href="#contact" class="svc-arrow">Assess My Risk →</a>
-    </div>
-    <div class="svc-card reveal">
-      <div class="svc-icon-wrap icon-cyan">✅</div>
-      <div class="svc-title">Compliance Support</div>
-      <p class="svc-desc">Navigating GDPR, ISO 27001, or local data regulations? We guide you through compliance without the confusion or legal jargon.</p>
-      <a href="#contact" class="svc-arrow">Get Compliant →</a>
-    </div>
+  <div class="eyebrow">What We Do</div>
+  <h2 class="sec-title">Our <span class="grad">Cybersecurity</span> Services</h2>
+  <p class="sec-sub">From full security audits to team training, everything your business needs to stay protected.</p>
+  <div class="services-grid" id="servicesGrid">
+    <!-- Skeleton -->
+    <div class="svc-skeleton"><div class="sk-block" style="width:56px;height:56px;border-radius:16px;margin-bottom:22px;"></div><div class="sk-block" style="height:18px;width:60%;margin-bottom:12px;"></div><div class="sk-block" style="height:12px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:80%;"></div></div>
+    <div class="svc-skeleton"><div class="sk-block" style="width:56px;height:56px;border-radius:16px;margin-bottom:22px;"></div><div class="sk-block" style="height:18px;width:60%;margin-bottom:12px;"></div><div class="sk-block" style="height:12px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:80%;"></div></div>
+    <div class="svc-skeleton"><div class="sk-block" style="width:56px;height:56px;border-radius:16px;margin-bottom:22px;"></div><div class="sk-block" style="height:18px;width:60%;margin-bottom:12px;"></div><div class="sk-block" style="height:12px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:80%;"></div></div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section id="products" style="background: var(--dark2);">
-  <div class="products-header">
+<!-- WHY US -->
+<section id="why">
+  <div class="eyebrow">Why Rayyan Cyber</div>
+  <div class="why-grid">
     <div>
-      <div class="section-eyebrow">Tech Store</div>
-      <h2 class="section-heading" style="margin-bottom:0;">Top <span class="grad">Devices</span></h2>
+      <h2 class="sec-title">Why Businesses<br><span class="grad">Trust Us</span></h2>
+      <p class="sec-sub" style="margin-bottom:36px;">We work with you to actually fix problems and build lasting security — in language you understand.</p>
+      <div class="why-cards">
+        <div class="why-card reveal"><div class="why-icon">🗣️</div><div><div class="why-title">We Speak Plain English</div><div class="why-desc">No confusing tech jargon. We explain everything clearly.</div></div></div>
+        <div class="why-card reveal"><div class="why-icon">🇳🇬</div><div><div class="why-title">Local Experts, Global Standards</div><div class="why-desc">Based in Sokoto — local needs, international cybersecurity standards.</div></div></div>
+        <div class="why-card reveal"><div class="why-icon">⚡</div><div><div class="why-title">Fast Response Time</div><div class="why-desc">We respond to inquiries within hours, emergencies within minutes.</div></div></div>
+        <div class="why-card reveal"><div class="why-icon">💰</div><div><div class="why-title">Affordable for SMEs</div><div class="why-desc">Enterprise-level security at SME-friendly prices.</div></div></div>
+      </div>
     </div>
-    <div class="filter-pills">
-      <div class="pill active">All</div>
-      <div class="pill">Phones</div>
-      <div class="pill">Watches</div>
-      <div class="pill">Audio</div>
-      <div class="pill">Accessories</div>
-    </div>
-  </div>
-
-  <div class="products-grid">
-    <div class="prod-card reveal">
-      <span class="prod-emoji">📱</span>
-      <div class="prod-name">iPhone Series</div>
-      <div class="prod-brand">Apple</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">📱</span>
-      <div class="prod-name">Galaxy Series</div>
-      <div class="prod-brand">Samsung</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">📱</span>
-      <div class="prod-name">Redmi Series</div>
-      <div class="prod-brand">Xiaomi</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">📱</span>
-      <div class="prod-name">Infinix Phones</div>
-      <div class="prod-brand">Infinix</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">📱</span>
-      <div class="prod-name">Tecno Phones</div>
-      <div class="prod-brand">Tecno</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">⌚</span>
-      <div class="prod-name">Smartwatches</div>
-      <div class="prod-brand">Multi-Brand</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">🎧</span>
-      <div class="prod-name">AirPods & Earbuds</div>
-      <div class="prod-brand">Apple · Samsung</div>
-      <span class="prod-tag">In Stock</span>
-    </div>
-    <div class="prod-card reveal">
-      <span class="prod-emoji">🔌</span>
-      <div class="prod-name">Accessories</div>
-      <div class="prod-brand">Cases · Cables · More</div>
-      <span class="prod-tag">In Stock</span>
+    <div class="why-stats reveal">
+      <div class="why-stat"><div class="why-stat-num" data-target="200">0+</div><div class="why-stat-label">Clients Protected</div></div>
+      <div class="why-stat"><div class="why-stat-num" data-target="98">0%</div><div class="why-stat-label">Client Satisfaction</div></div>
+      <div class="why-stat"><div class="why-stat-num" data-target="500">0+</div><div class="why-stat-label">Threats Neutralized</div></div>
+      <div class="why-stat"><div class="why-stat-num" data-target="5">0+</div><div class="why-stat-label">Years Experience</div></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-eyebrow">About Us</div>
-  <div class="about-grid">
-    <div>
-      <h2 class="section-heading">Security Experts.<br><span class="grad">Tech Sellers.</span></h2>
-      <p class="section-body" style="margin-bottom: 0;">
-        Rayyan Cyber Firm is unique — we bring together world-class cybersecurity consulting and a premium tech retail experience under one roof. Whether you need to secure your business or upgrade your devices, we've got you covered.
-      </p>
-      <ul class="about-features">
-        <li>
-          <div class="feature-dot icon-blue">🔒</div>
-          Certified security professionals with real-world experience
-        </li>
-        <li>
-          <div class="feature-dot icon-orange">📱</div>
-          Authorized resellers of iPhone, Samsung, Infinix, Tecno & Redmi
-        </li>
-        <li>
-          <div class="feature-dot icon-cyan">🎓</div>
-          Security awareness programs for non-technical teams
-        </li>
-        <li>
-          <div class="feature-dot icon-pink">⚡</div>
-          24/7 incident response and around-the-clock support
-        </li>
-        <li>
-          <div class="feature-dot icon-blue">✅</div>
-          Transparent pricing, honest advice — no tech jargon
-        </li>
-      </ul>
-    </div>
-    <div class="about-visual-stack reveal">
-      <div class="big-stat-card">
-        <div style="font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 4px;">Why clients choose us</div>
-        <div style="font-size: 0.85rem; color: var(--text-muted);">Real numbers, real results</div>
-        <div class="big-stat-row">
-          <div>
-            <div class="big-stat-num" data-target="200">0+</div>
-            <div class="big-stat-label">Clients Protected</div>
-          </div>
-          <div>
-            <div class="big-stat-num" data-target="98">0%</div>
-            <div class="big-stat-label">Satisfaction Rate</div>
-          </div>
-          <div>
-            <div class="big-stat-num" data-target="5">0+</div>
-            <div class="big-stat-label">Years Active</div>
-          </div>
-          <div>
-            <div class="big-stat-num" data-target="8">0+</div>
-            <div class="big-stat-label">Device Brands</div>
-          </div>
-        </div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-icon">🤝</div>
-        <div class="trust-text">
-          <strong>We speak your language</strong>
-          No confusing tech jargon — just clear, honest help for everyone from business owners to everyday phone buyers.
-        </div>
-      </div>
-    </div>
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="eyebrow">Client Reviews</div>
+  <h2 class="sec-title">What Our <span class="grad">Clients Say</span></h2>
+  <p class="sec-sub">Real feedback from real businesses we've helped protect.</p>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">Rayyan Cyber Firm found 3 major vulnerabilities in our network we had no idea about. Their report was clear and they helped us fix everything. Highly recommended!</p><div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name">Alhaji Musa Abdullahi</div><div class="testi-role">Business Owner, Sokoto</div></div></div></div>
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">We hired them to train our 20 staff members. The session was engaging, easy to understand, and now our team knows exactly what to watch for. Worth every naira!</p><div class="testi-author"><div class="testi-avatar">F</div><div><div class="testi-name">Fatima Ibrahim</div><div class="testi-role">HR Manager, NGO Sokoto</div></div></div></div>
+    <div class="testi-card reveal"><div class="testi-stars">★★★★★</div><p class="testi-text">When our company email was hacked, Rayyan Cyber responded within the hour. They contained the breach fast and recovered everything. Excellent team!</p><div class="testi-author"><div class="testi-avatar">Y</div><div><div class="testi-name">Yusuf Bello</div><div class="testi-role">CEO, Tech Startup Sokoto</div></div></div></div>
   </div>
 </section>
 
-<!-- BLOG -->
-<section id="blog" style="background: var(--dark2);">
-  <div class="section-eyebrow">Knowledge Hub</div>
-  <h2 class="section-heading">Tips, Reviews & <span class="grad">Insights</span></h2>
-  <p class="section-body">Stay informed with cybersecurity advice, device reviews, and tech news — written in plain language for everyone.</p>
+<!-- PROCESS -->
+<section id="process">
+  <div class="eyebrow">How It Works</div>
+  <h2 class="sec-title" style="text-align:center;">Our Simple <span class="grad">4-Step Process</span></h2>
+  <p class="sec-sub" style="text-align:center;margin:0 auto 56px;">From first contact to full protection.</p>
+  <div class="process-steps">
+    <div class="process-step reveal"><div class="step-num">1</div><div class="step-title">Free Consultation</div><div class="step-desc">Free call or WhatsApp chat to understand your needs.</div></div>
+    <div class="process-step reveal"><div class="step-num">2</div><div class="step-title">Assessment</div><div class="step-desc">We assess your systems, networks, staff and data handling.</div></div>
+    <div class="process-step reveal"><div class="step-num">3</div><div class="step-title">Action Plan</div><div class="step-desc">Clear, prioritized report — exactly what to fix and how.</div></div>
+    <div class="process-step reveal"><div class="step-num">4</div><div class="step-title">Implementation</div><div class="step-desc">We help implement fixes, train your team, monitor progress.</div></div>
+  </div>
+</section>
 
-  <div class="blog-grid">
-    <a href="#" class="blog-card reveal">
-      <div class="blog-top" style="background: linear-gradient(135deg, rgba(37,99,255,0.15), rgba(6,214,232,0.1));">🎣</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-cat-pill">Security Tips</span>
-          <span class="blog-date">Mar 2025</span>
-        </div>
-        <div class="blog-title">10 Phishing Scams You Need to Watch Out For</div>
-        <p class="blog-excerpt">Phishing is the #1 way hackers steal data. Learn how to spot suspicious emails, fake links, and social engineering tricks.</p>
-        <span class="blog-link">Read Article →</span>
-      </div>
-    </a>
-    <a href="#" class="blog-card reveal">
-      <div class="blog-top" style="background: linear-gradient(135deg, rgba(255,107,43,0.15), rgba(255,60,172,0.1));">📱</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-cat-pill" style="background: rgba(255,107,43,0.12); border-color: rgba(255,107,43,0.25); color: #FF8C5A;">Tech Review</span>
-          <span class="blog-date">Feb 2025</span>
-        </div>
-        <div class="blog-title">iPhone 16 vs Samsung S25: Which Is Worth Your Money?</div>
-        <p class="blog-excerpt">We compare cameras, battery life, performance, and value so you can make the right choice for your budget.</p>
-        <span class="blog-link">Read Article →</span>
-      </div>
-    </a>
-    <a href="#" class="blog-card reveal">
-      <div class="blog-top" style="background: linear-gradient(135deg, rgba(6,214,232,0.15), rgba(37,99,255,0.1));">🏢</div>
-      <div class="blog-body">
-        <div class="blog-meta">
-          <span class="blog-cat-pill" style="background: rgba(6,214,232,0.12); border-color: rgba(6,214,232,0.25); color: var(--cyan);">Business</span>
-          <span class="blog-date">Jan 2025</span>
-        </div>
-        <div class="blog-title">Why Every Small Business Needs a Security Audit in 2025</div>
-        <p class="blog-excerpt">Cyberattacks don't just target big companies. Here's why SMEs are increasingly at risk and what you can do about it today.</p>
-        <span class="blog-link">Read Article →</span>
-      </div>
-    </a>
+<!-- BLOG — loaded from Firebase -->
+<section id="blog">
+  <div class="eyebrow">Latest Articles</div>
+  <h2 class="sec-title">Cybersecurity <span class="grad">Blog</span></h2>
+  <p class="sec-sub">Tips and insights to keep your business safe online.</p>
+  <div class="blog-grid" id="blogGrid">
+    <div class="svc-skeleton"><div class="sk-block" style="height:40px;width:40px;border-radius:8px;margin-bottom:14px;"></div><div class="sk-block" style="height:10px;width:50%;margin-bottom:8px;"></div><div class="sk-block" style="height:16px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:70%;"></div></div>
+    <div class="svc-skeleton"><div class="sk-block" style="height:40px;width:40px;border-radius:8px;margin-bottom:14px;"></div><div class="sk-block" style="height:10px;width:50%;margin-bottom:8px;"></div><div class="sk-block" style="height:16px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:70%;"></div></div>
+    <div class="svc-skeleton"><div class="sk-block" style="height:40px;width:40px;border-radius:8px;margin-bottom:14px;"></div><div class="sk-block" style="height:10px;width:50%;margin-bottom:8px;"></div><div class="sk-block" style="height:16px;margin-bottom:8px;"></div><div class="sk-block" style="height:12px;width:70%;"></div></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-eyebrow">Contact Us</div>
-  <h2 class="section-heading">Let's <span class="grad">Talk</span></h2>
-
+  <div class="eyebrow">Get In Touch</div>
+  <h2 class="sec-title">Let's <span class="grad">Secure</span> Your Business</h2>
   <div class="contact-wrap">
-    <div class="contact-info">
-      <p class="section-body" style="margin-bottom: 0;">Whether you want to secure your business, buy a device, or just have a question — we're here and ready to help.</p>
-      <div class="contact-cards">
-        <div class="c-card">
-          <div class="c-icon">📍</div>
-          <div>
-            <div class="c-label">Location</div>
-            <div class="c-val">Sokoto State, Nigeria</div>
-          </div>
-        </div>
-        <div class="c-card">
-          <div class="c-icon">📧</div>
-          <div>
-            <div class="c-label">Email</div>
-            <div class="c-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9bf2f5fdf4dbe9fae2e2faf5f8e2f9fee9fdf2e9f6b5f8f4f6">[email&#160;protected]</a></div>
-          </div>
-        </div>
-        <div class="c-card">
-          <div class="c-icon">📞</div>
-          <div>
-            <div class="c-label">Phone</div>
-            <div class="c-val">+234 702 688 7770</div>
-          </div>
-        </div>
-        <div class="c-card">
-          <div class="c-icon">🕐</div>
-          <div>
-            <div class="c-label">Working Hours</div>
-            <div class="c-val">Mon – Sat, 8AM – 6PM WAT</div>
-          </div>
-        </div>
+    <div>
+      <p class="sec-sub" style="margin-bottom:0;">Ready to protect your business? Reach out via form, WhatsApp, or call us directly.</p>
+      <div class="contact-info-cards">
+        <div class="c-card"><div class="c-icon">📞</div><div><div class="c-label">Phone / WhatsApp</div><div class="c-val">+234 702 688 7770</div></div></div>
+        <div class="c-card"><div class="c-icon">📧</div><div><div class="c-label">Email</div><div class="c-val">rayyancyberfirm@gmail.com</div></div></div>
+        <div class="c-card"><div class="c-icon">📍</div><div><div class="c-label">Location</div><div class="c-val">Sokoto State, Nigeria</div></div></div>
+        <div class="c-card"><div class="c-icon">🕐</div><div><div class="c-label">Working Hours</div><div class="c-val">Mon – Sat, 8AM – 6PM WAT</div></div></div>
       </div>
     </div>
-
-    <div class="contact-form-wrap reveal">
-      <h3>Send Us a Message</h3>
-      <p>We'll get back to you within 24 hours.</p>
+    <div class="contact-form-box reveal">
+      <h3>Send a Message</h3>
+      <p>We'll get back to you within a few hours.</p>
       <div class="form">
         <div class="form-row">
-          <div class="field">
-            <label>Your Name</label>
-            <input type="text" placeholder="John Doe">
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input type="email" placeholder="john@email.com">
-          </div>
+          <div class="field"><label>Full Name</label><input type="text" id="cName" placeholder="Your name"></div>
+          <div class="field"><label>Email</label><input type="email" id="cEmail" placeholder="your@email.com"></div>
         </div>
-        <div class="field">
-          <label>What can we help you with?</label>
-          <select>
-            <option>Security Consultation</option>
-            <option>Security Audit</option>
-            <option>Cybersecurity Training</option>
-            <option>Buy a Device</option>
-            <option>General Inquiry</option>
-          </select>
+        <div class="field"><label>Service Needed</label>
+          <select id="cService"><option>Security Audit</option><option>Cybersecurity Training</option><option>Security Consulting</option><option>Incident Response</option><option>Risk Assessment</option><option>General Inquiry</option></select>
         </div>
-        <div class="field">
-          <label>Message</label>
-          <textarea placeholder="Tell us what you need..."></textarea>
-        </div>
-        <button class="btn-submit" id="submitBtn">Send Message 🚀</button>
+        <div class="field"><label>Message</label><textarea id="cMsg" placeholder="Tell us about your security needs..."></textarea></div>
+        <button class="btn-submit-main" id="submitBtn">Send Message 🛡️</button>
+        <a href="https://wa.me/2347026887770?text=Hi%20Rayyan%20Cyber%20Firm!%20I%20need%20a%20consultation." target="_blank" class="btn-wa-big">💬 Or Chat Directly on WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-top">
+  <div class="footer-grid">
     <div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div class="logo-icon">🛡️</div>
-        <div class="logo-text" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:white;">Rayyan<span style="background:var(--gradient-hero);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Cyber</span></div>
-      </div>
-      <p class="footer-brand-desc">Your trusted cybersecurity partner and premium tech retailer. Protecting your digital world, powering your everyday life.</p>
+      <div style="display:flex;align-items:center;gap:10px;"><div style="width:36px;height:36px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🛡️</div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:#fff;">Rayyan<span style="color:var(--cyan);">Cyber</span></div></div>
+      <p class="footer-brand-desc">Sokoto's trusted cybersecurity firm. Protecting businesses from digital threats since 2020.</p>
+      <a href="https://rayyan-phone-plugs.vercel.app" target="_blank" class="footer-plugs-link">📱 Also visit Rayyan Phone Plugs →</a>
     </div>
-    <div class="footer-col">
-      <h5>Services</h5>
-      <ul class="footer-links">
-        <li><a href="#">Security Audits</a></li>
-        <li><a href="#">Consulting</a></li>
-        <li><a href="#">Training</a></li>
-        <li><a href="#">Incident Response</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Products</h5>
-      <ul class="footer-links">
-        <li><a href="#">iPhones</a></li>
-        <li><a href="#">Samsung</a></li>
-        <li><a href="#">Infinix & Tecno</a></li>
-        <li><a href="#">Smartwatches</a></li>
-        <li><a href="#">AirPods</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h5>Company</h5>
-      <ul class="footer-links">
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-      </ul>
-    </div>
+    <div class="footer-col"><h5>Services</h5><ul class="footer-links"><li><a href="#">Security Audits</a></li><li><a href="#">Cyber Training</a></li><li><a href="#">Consulting</a></li><li><a href="#">Incident Response</a></li><li><a href="#">Risk Assessment</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul class="footer-links"><li><a href="#">About Us</a></li><li><a href="#">Our Process</a></li><li><a href="#">Testimonials</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><ul class="footer-links"><li><a href="tel:+2347026887770">📞 0702 688 7770</a></li><li><a href="mailto:rayyancyberfirm@gmail.com">📧 Gmail</a></li><li><a href="#">📍 Sokoto, Nigeria</a></li><li><a href="https://wa.me/2347026887770">💬 WhatsApp</a></li></ul></div>
   </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2025 Rayyan Cyber Firm. All rights reserved.</div>
-    <div class="footer-socials">
-      <a href="#" class="s-btn">𝕏</a>
-      <a href="#" class="s-btn">in</a>
-      <a href="#" class="s-btn">f</a>
-      <a href="#" class="s-btn">▶</a>
-    </div>
-  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2025 Rayyan Cyber Firm · Sokoto State, Nigeria 🇳🇬</div></div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const ro = new IntersectionObserver((entries) => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('visible'), i * 80);
-        ro.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => ro.observe(el));
+<a href="https://wa.me/2347026887770?text=Hi%20Rayyan%20Cyber%20Firm!" target="_blank" class="wa-float">💬</a>
+<div class="toast" id="toast"></div>
 
-  // Animated counters
-  const counters = document.querySelectorAll('.big-stat-num');
-  const co = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = parseInt(el.dataset.target);
-        const suffix = el.textContent.replace(/\d/g, '');
-        let count = 0;
-        const step = target / 50;
-        const t = setInterval(() => {
-          count += step;
-          if (count >= target) { el.textContent = target + suffix; clearInterval(t); }
-          else el.textContent = Math.floor(count) + suffix;
-        }, 30);
-        co.unobserve(el);
-      }
-    });
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, onSnapshot, addDoc, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBM8CG8CjULqWVb6hR8kUs2M1dslhE6UkA",
+  authDomain: "rayyan-cyber-firm.firebaseapp.com",
+  projectId: "rayyan-cyber-firm",
+  storageBucket: "rayyan-cyber-firm.firebasestorage.app",
+  messagingSenderId: "562229878706",
+  appId: "1:562229878706:web:63479b2d74207a8b9cceab"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// Default services to seed on first load
+const defaultServices = [
+  {id:'s1',icon:'🔍',name:'Security Audits',desc:'We thoroughly scan your systems, networks and apps to find vulnerabilities before hackers do — with a full report and fix guide.'},
+  {id:'s2',icon:'🎓',name:'Cybersecurity Training',desc:'We train your staff to recognize phishing attacks and follow safe digital practices — in plain, easy language.'},
+  {id:'s3',icon:'🧭',name:'Security Consulting',desc:'Get expert strategic guidance on security frameworks, policies, and compliance plans tailored to your business.'},
+  {id:'s4',icon:'⚡',name:'Incident Response',desc:'Suffered a breach? We respond fast — isolating the threat, stopping the damage, and getting you back online safely.'},
+  {id:'s5',icon:'📋',name:'Risk Assessment',desc:'We identify and rank every digital risk in your organization so you can focus your security budget where it matters most.'},
+  {id:'s6',icon:'✅',name:'Compliance Support',desc:'We help you meet GDPR, ISO 27001, NDPR and other data regulations — without confusing legal jargon.'},
+];
+
+const defaultBlogs = [
+  {id:'b1',icon:'🔐',title:'5 Ways to Protect Your Business from Hackers',cat:'Cybersecurity Tips',date:'Mar 2025'},
+  {id:'b2',icon:'📱',title:'Why Nigerian SMEs Are Prime Targets for Cyber Attacks',cat:'Awareness',date:'Feb 2025'},
+  {id:'b3',icon:'🛡️',title:'What to Do If Your Business Email Gets Hacked',cat:'Incident Response',date:'Jan 2025'},
+];
+
+// Load services
+onSnapshot(collection(db,'services'), async (snap) => {
+  if(snap.empty){
+    for(const s of defaultServices) await setDoc(doc(db,'services',s.id),s);
+    renderServices(defaultServices);
+  } else {
+    renderServices(snap.docs.map(d=>({...d.data(),id:d.id})));
+  }
+});
+
+// Load blog posts
+onSnapshot(collection(db,'blog'), async (snap) => {
+  if(snap.empty){
+    for(const b of defaultBlogs) await setDoc(doc(db,'blog',b.id),b);
+    renderBlog(defaultBlogs);
+  } else {
+    renderBlog(snap.docs.map(d=>({...d.data(),id:d.id})));
+  }
+});
+
+function renderServices(services){
+  document.getElementById('servicesGrid').innerHTML = services.map(s=>`
+    <div class="svc-card reveal">
+      <div class="svc-icon">${s.icon}</div>
+      <div class="svc-name">${s.name}</div>
+      <p class="svc-desc">${s.desc}</p>
+      <a href="#contact" class="svc-link">Get Started →</a>
+    </div>`).join('');
+  // Re-observe reveals
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(!el.classList.contains('visible')) ro.observe(el);
   });
-  counters.forEach(c => co.observe(c));
+}
 
-  // Category filter pills
-  document.querySelectorAll('.pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-    });
+function renderBlog(posts){
+  document.getElementById('blogGrid').innerHTML = posts.map(b=>`
+    <div class="blog-card reveal">
+      <div class="blog-icon">${b.icon}</div>
+      <div class="blog-cat">${b.cat}</div>
+      <div class="blog-title">${b.title}</div>
+      <div class="blog-date">${b.date}</div>
+    </div>`).join('');
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(!el.classList.contains('visible')) ro.observe(el);
   });
+}
 
-  // Submit button
+// Save contact message to Firestore
+window.sendMessage = async function(){
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const service = document.getElementById('cService').value;
+  const msg = document.getElementById('cMsg').value.trim();
   const btn = document.getElementById('submitBtn');
-  btn.addEventListener('click', () => {
-    btn.textContent = '✅ Message Sent! We\'ll
+
+  if(!name || !msg){ showToast('⚠️ Please fill in name and message'); return; }
+
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.7';
+
+  try {
+    await addDoc(collection(db,'messages'),{
+      from: name, email, service, msg,
+      time: new Date().toLocaleString(), read: false,
+      timestamp: serverTimestamp()
+    });
+    btn.textContent = '✅ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+    btn.style.opacity = '1';
+    document.getElementById('cName').value='';
+    document.getElementById('cEmail').value='';
+    document.getElementById('cMsg').value='';
+    showToast('✅ Message sent! We will contact you soon.');
+    setTimeout(()=>{btn.textContent='Send Message 🛡️';btn.style.background='';},4000);
+  } catch(e){
+    btn.textContent = 'Send Message 🛡️';
+    btn.style.opacity = '1';
+    showToast('⚠️ Error sending. Try WhatsApp instead.');
+  }
+};
+</script>
+
+<script>
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);ro.unobserve(e.target);}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Counters
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      const target=parseInt(el.dataset.target);
+      const suffix=el.textContent.replace(/\d/g,'');
+      let count=0;const step=target/50;
+      const t=setInterval(()=>{count+=step;if(count>=target){el.textContent=target+suffix;clearInterval(t);}else el.textContent=Math.floor(count)+suffix;},30);
+      co.unobserve(el);
+    }
+  });
+});
+document.querySelectorAll('.why-stat-num').forEach(c=>co.observe(c));
+
+// Submit button
+document.getElementById('submitBtn').addEventListener('click', window.sendMessage);
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+</script>
+</body>
+</html>
